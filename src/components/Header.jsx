@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ShieldCheck, CheckCircle, XCircle, ChevronDown, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, CheckCircle, XCircle, ChevronDown } from 'lucide-react';
 
 export default function Header({ activeView }) {
   const [showGuarantee, setShowGuarantee] = useState(false);
@@ -20,6 +20,20 @@ export default function Header({ activeView }) {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const allowedItems = [
+    'Extract clauses explicitly found in source documents',
+    'Cite exact article, section, and paragraph',
+    'State "not found" when no baseline match exists',
+    'Render original non-English source text alongside translation',
+  ];
+
+  const notAllowedItems = [
+    'State a legal position not written in an extracted clause',
+    'Generate a system citation without a source document link',
+    'Paraphrase legal constraints without showing original source',
+    'Infer compliance status beyond explicit text limits',
+  ];
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 flex-shrink-0">
@@ -47,7 +61,7 @@ export default function Header({ activeView }) {
 
           {/* Dropdown Card */}
           {showGuarantee && (
-            <div className="absolute right-0 top-12 w-[420px] bg-white rounded-xl border border-slate-200 shadow-xl z-50 overflow-hidden">
+            <div className="absolute right-0 top-12 w-[440px] bg-white rounded-xl border border-slate-200 shadow-xl z-50 overflow-hidden">
               <div className="px-5 py-4 bg-slate-50 border-b border-slate-200">
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={16} className="text-emerald-500" />
@@ -60,12 +74,7 @@ export default function Header({ activeView }) {
               <div className="px-5 py-4 border-b border-slate-100">
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-600 mb-3">Allowed Operations</p>
                 <ul className="space-y-2.5">
-                  {[
-                    'Extract clauses verbatim from source documents',
-                    'Cite article/section/paragraph with precision',
-                    'State "not found" when no matching clause exists',
-                    'Show original text alongside translation',
-                  ].map((item, i) => (
+                  {allowedItems.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <CheckCircle size={14} className="text-emerald-500 flex-shrink-0 mt-0.5" />
                       <span className="text-xs text-slate-700">{item}</span>
@@ -78,11 +87,7 @@ export default function Header({ activeView }) {
               <div className="px-5 py-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-red-600 mb-3">Prohibited Operations</p>
                 <ul className="space-y-2.5">
-                  {[
-                    'State legal positions not present in source text',
-                    'Generate citations without verified source document',
-                    'Paraphrase without showing original source text',
-                  ].map((item, i) => (
+                  {notAllowedItems.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <XCircle size={14} className="text-red-500 flex-shrink-0 mt-0.5" />
                       <span className="text-xs text-slate-700">{item}</span>

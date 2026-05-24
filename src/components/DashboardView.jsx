@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  AlertTriangle,
   CheckCircle2,
   FileText,
   Clock,
@@ -8,13 +7,15 @@ import {
   ShieldAlert,
   Activity,
   Bell,
+  Zap,
+  ExternalLink,
 } from 'lucide-react';
 import AuthorityBadge from './AuthorityBadge';
 
 const stats = [
-  { label: 'Documents Scanned Today', value: '142', icon: Search, color: 'text-blue-700', bg: 'bg-blue-50' },
-  { label: 'Updates Detected', value: '1', icon: Activity, color: 'text-amber-600', bg: 'bg-amber-50' },
-  { label: 'Unchanged', value: '141', icon: CheckCircle2, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+  { label: 'Documents Scanned Today', value: '142', sub: 'Across 40+ country portals', icon: Search, color: 'text-blue-700', bg: 'bg-blue-50' },
+  { label: 'Updates Detected', value: '1', sub: 'Requires review', icon: Activity, color: 'text-amber-600', bg: 'bg-amber-50' },
+  { label: 'System State', value: 'Operational', sub: 'All crawlers active', icon: Zap, color: 'text-emerald-600', bg: 'bg-emerald-50' },
 ];
 
 export default function DashboardView() {
@@ -40,6 +41,7 @@ export default function DashboardView() {
               <div>
                 <p className="text-2xl font-bold text-slate-900 leading-none">{stat.value}</p>
                 <p className="text-xs text-slate-500 mt-1">{stat.label}</p>
+                <p className={`text-[10px] mt-0.5 ${stat.color} font-medium`}>{stat.sub}</p>
               </div>
             </div>
           );
@@ -62,10 +64,14 @@ export default function DashboardView() {
             </div>
             <span className="text-xs font-bold uppercase tracking-wider text-red-700">High Priority Alert</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <span className="text-[11px] text-slate-500 flex items-center gap-1.5">
               <Clock size={12} />
               13 May 2026 · 09:14 SGT
+            </span>
+            <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-semibold flex items-center gap-1">
+              <CheckCircle2 size={10} />
+              Caught within 24 hours of official publication
             </span>
           </div>
         </div>
@@ -87,20 +93,28 @@ export default function DashboardView() {
 
           {/* Content */}
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong className="text-slate-900">Whitelist regime REMOVED.</strong> Replaced with mandatory Transfer Impact Assessment requirement.
+            The historic whitelist regime has been <strong className="text-slate-900">REMOVED</strong>. It is completely replaced with a mandatory Transfer Impact Assessment requirement.
           </p>
 
-          {/* Citation Bar */}
-          <div className="mt-5 bg-slate-50 border border-slate-200 rounded px-4 py-3 flex items-center gap-2">
-            <FileText size={13} className="text-slate-400 flex-shrink-0" />
-            <span className="text-sm font-mono text-slate-600">
-              Source: PDPA s.129 (amended) · CBPDT Guidelines, April 2025, Paragraph 7
-            </span>
+          {/* Citation Footnote Box */}
+          <div className="mt-5 bg-slate-100 border border-slate-200 rounded p-3">
+            <div className="flex items-start gap-2">
+              <FileText size={13} className="text-slate-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-mono text-slate-600">
+                  Source: PDPA s.129 (amended) · CBPDT Guidelines, April 2025, Paragraph 7
+                </p>
+                <p className="text-xs font-mono text-slate-400 mt-1 flex items-center gap-1">
+                  <ExternalLink size={10} />
+                  URL: pdp.gov.my/cbpdt-guidelines-2025
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Muted Alerts — showing data surplus */}
+      {/* Muted Alerts */}
       <div className="space-y-2">
         <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">No Action Required</p>
 

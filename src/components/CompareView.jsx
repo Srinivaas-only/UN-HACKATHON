@@ -41,7 +41,7 @@ export default function CompareView() {
       </div>
 
       {/* Comparison Table */}
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+      <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
         <table className="w-full border-collapse">
           {/* Table Header */}
           <thead>
@@ -80,43 +80,29 @@ export default function CompareView() {
               <td className="px-6 py-5 text-left border-b border-r border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
                   Transfer Impact Assessment required
-                  <span className="block mt-1 text-xs text-amber-600 font-medium">(whitelist removed Apr 2025)</span>
+                  <span className="block mt-1 text-xs text-amber-600 font-medium">(whitelist completely removed Apr 2025)</span>
                 </p>
+                <div className="flex items-start gap-1.5 mt-2">
+                  <FileText size={11} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                  <span className="text-[11px] font-mono text-slate-500">Citation: PDPA s.129 + CBPDT 2025, ¶ 7</span>
+                </div>
               </td>
               <td className="px-6 py-5 text-left border-b border-r border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
-                  Standard contractual clauses + whitelist still active
+                  Standard contractual clauses + whitelist mechanism remains fully active
                 </p>
+                <div className="flex items-start gap-1.5 mt-2">
+                  <FileText size={11} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                  <span className="text-[11px] font-mono text-slate-500">Citation: PDPA s.26, Part VIB</span>
+                </div>
               </td>
               <td className="px-6 py-5 text-left border-b border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
-                  Consent + Transfer Impact Assessment dossier required
+                  Explicit user consent + comprehensive Transfer Impact Assessment dossier required
                 </p>
-              </td>
-            </tr>
-            {/* Citation Row */}
-            <tr>
-              <td className="px-6 py-4 bg-slate-50 text-left border-b border-r border-slate-200">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">
-                  Citation
-                </span>
-              </td>
-              <td className="px-6 py-4 text-left border-b border-r border-slate-200">
-                <div className="flex items-start gap-1.5">
-                  <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-xs font-mono text-slate-600">PDPA s.129 (amended)</span>
-                </div>
-              </td>
-              <td className="px-6 py-4 text-left border-b border-r border-slate-200">
-                <div className="flex items-start gap-1.5">
-                  <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-xs font-mono text-slate-600">PDPA s.26</span>
-                </div>
-              </td>
-              <td className="px-6 py-4 text-left border-b border-slate-200">
-                <div className="flex items-start gap-1.5">
-                  <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-xs font-mono text-slate-600">Decree 13/2023, Art 25 ¶2</span>
+                <div className="flex items-start gap-1.5 mt-2">
+                  <FileText size={11} className="text-slate-400 mt-0.5 flex-shrink-0" />
+                  <span className="text-[11px] font-mono text-slate-500">Citation: Decree 13/2023, Article 25</span>
                 </div>
               </td>
             </tr>
@@ -141,47 +127,45 @@ export default function CompareView() {
         </table>
       </div>
 
-      {/* CONFLICT BANNER — the "Demo Moment" */}
-      <div className="bg-red-50 border-l-4 border-red-600 p-5 rounded-r-lg">
-        <div className="flex items-start justify-between">
-          <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <AlertTriangle size={16} className="text-white" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-red-800 uppercase tracking-wider">
-                Conflict Detected
-              </p>
-              <p className="text-sm text-red-700 mt-1 leading-relaxed">
-                Malaysia removed its whitelist <span className="font-semibold">Apr 2025</span> — Singapore's remains active.{' '}
-                <span className="font-semibold">Compliance gap on the MY→SG corridor.</span>
-              </p>
-              <p className="text-xs text-red-500 mt-2 font-mono">
-                Affected: PDPA s.129 (MY) vs PDPA s.26 (SG) — Cross-border transfer mechanism divergence
-              </p>
-            </div>
+      {/* CONFLICT BANNER — Responsive */}
+      <div className="bg-red-50 border-l-4 border-red-600 p-5 rounded-r-lg mt-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <AlertTriangle size={16} className="text-white" />
           </div>
+          <div>
+            <p className="text-sm font-bold text-red-800 uppercase tracking-wider">
+              Conflict Detected
+            </p>
+            <p className="text-sm text-red-700 mt-1 leading-relaxed">
+              Malaysia removed its whitelist <span className="font-semibold">Apr 2025</span> — Singapore's remains active.{' '}
+              <span className="font-semibold">Compliance gap identified on the active MY→SG data corridor.</span>
+            </p>
+            <p className="text-xs text-red-500 mt-2 font-mono">
+              Affected: PDPA s.129 (MY) vs PDPA s.26 (SG) — Cross-border transfer mechanism divergence
+            </p>
+          </div>
+        </div>
 
-          <div className="flex-shrink-0 ml-4">
-            {escalated ? (
-              <div className="flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded border border-emerald-200">
-                <CheckCircle2 size={16} />
-                <div>
-                  <p className="text-xs font-bold">Escalated for Human Review</p>
-                  <p className="text-[10px] text-emerald-600">Ticket #RDTII-2026-0417 created</p>
-                </div>
+        <div className="flex-shrink-0">
+          {escalated ? (
+            <div className="flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2.5 rounded border border-emerald-200">
+              <CheckCircle2 size={16} />
+              <div>
+                <p className="text-xs font-bold">Escalated for Human Review</p>
+                <p className="text-[10px] text-emerald-600">Ticket #RDTII-2026-0417 created</p>
               </div>
-            ) : (
-              <button
-                onClick={() => setEscalated(true)}
-                className="bg-red-600 text-white hover:bg-red-700 rounded px-4 py-2 text-sm font-semibold transition-colors flex items-center gap-2"
-              >
-                <ShieldAlert size={15} />
-                Escalate for Human Review
-                <ArrowRight size={13} />
-              </button>
-            )}
-          </div>
+            </div>
+          ) : (
+            <button
+              onClick={() => setEscalated(true)}
+              className="bg-red-600 hover:bg-red-700 text-white font-medium text-sm px-4 py-2.5 rounded transition-colors duration-150 shadow-sm flex items-center gap-2"
+            >
+              <ShieldAlert size={15} />
+              Escalate for Human Review
+              <ArrowRight size={13} />
+            </button>
+          )}
         </div>
       </div>
     </div>

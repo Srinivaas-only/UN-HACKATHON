@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, FileSearch, GitCompare, Globe, ChevronRight } from 'lucide-react';
+import { Bell, FileSearch, GitCompare, Globe, ChevronRight, User } from 'lucide-react';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', sublabel: 'Regulatory Alerts', icon: Bell },
@@ -13,7 +13,7 @@ export default function Sidebar({ activeView, onViewChange }) {
       {/* Logo / Brand */}
       <div className="px-6 py-6 border-b border-slate-700/50">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-blue-900 flex items-center justify-center">
             <Globe size={18} className="text-white" />
           </div>
           <div>
@@ -55,13 +55,21 @@ export default function Sidebar({ activeView, onViewChange }) {
         </ul>
       </nav>
 
-      {/* Footer */}
-      <div className="px-6 py-4 border-t border-slate-700/50">
-        <div className="flex items-center gap-2 text-[11px] text-slate-600">
+      {/* User Profile Block */}
+      <div className="px-4 py-4 border-t border-slate-700/50">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-slate-700 flex items-center justify-center">
+            <User size={16} className="text-slate-300" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-medium text-slate-200 truncate">Data Analyst</p>
+            <p className="text-[10px] text-slate-500 truncate">analyst@unescap.org</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 text-[10px] text-slate-600 mt-3">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span>System Online · Pipeline Active</span>
         </div>
-        <p className="text-[10px] text-slate-700 mt-1">v2.0.0 · Last sync: 2 min ago</p>
       </div>
     </aside>
   );

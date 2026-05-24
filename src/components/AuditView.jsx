@@ -4,7 +4,6 @@ import {
   ScanLine,
   ArrowRightLeft,
   CheckCircle2,
-  Clock,
   Eye,
   Languages,
   Bookmark,
@@ -43,10 +42,10 @@ export default function AuditView() {
       </div>
 
       {/* Dual Pane Container */}
-      <div className="grid grid-cols-2 gap-0 border border-slate-200 rounded-lg overflow-hidden bg-white" style={{ minHeight: '480px' }}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* LEFT PANE: Source Document (Scanned PDF Simulation) */}
-        <div className="flex flex-col border-r border-slate-200">
-          <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div className="flex flex-col">
+          <div className="px-5 py-2.5 bg-slate-50 border border-slate-200 border-b-0 rounded-t-lg flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ScanLine size={14} className="text-slate-400" />
               <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Source Document</span>
@@ -55,8 +54,8 @@ export default function AuditView() {
             <span className="text-[10px] text-slate-400 font-mono">Tesseract OCR · Confidence: 94.2%</span>
           </div>
 
-          <div className="flex-1 p-6 bg-slate-100">
-            {/* Simulated Scanned Paper with serif font and shadow */}
+          <div className="flex-1 p-6 bg-slate-100 border border-slate-200 border-t-0 rounded-b-lg">
+            {/* Simulated Scanned Paper */}
             <div className="bg-white shadow-md p-8 font-serif text-sm text-slate-800 leading-relaxed relative">
               {/* PDF page indicator */}
               <div className="absolute top-2 right-3 text-[9px] text-slate-300 font-sans font-mono">
@@ -72,15 +71,15 @@ export default function AuditView() {
               </p>
 
               <p className="mb-3 text-slate-700">
-                Bên Kiểm soát dữ liệu cá nhân chỉ được chuyển dữ liệu cá nhân của công dân Việt Nam ra nước ngoài khi đáp ứng các điều kiện theo quy định tại Điều 26 của Nghị định này và một trong các điều kiện sau đây:
+                Bên Kiểm soát dữ liệu cá nhân, Bên Kiểm soát và xử lý dữ liệu cá nhân chỉ được chuyển dữ liệu cá nhân của công dân Việt Nam ra nước ngoài khi đáp ứng các điều kiện về Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài theo quy định của pháp luật về bảo vệ dữ liệu cá nhân.
               </p>
 
-              {/* OCR Bounding Box — yellow overlay simulating extraction */}
-              <div className="bg-yellow-200/40 border border-yellow-400 p-3 rounded-sm my-3 relative">
+              {/* OCR Bounding Box */}
+              <div className="bg-yellow-100/50 border border-yellow-300 rounded p-1 my-3 relative">
                 <div className="absolute -top-2 left-2 bg-yellow-500 text-white text-[8px] font-sans font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wider">
-                  OCR Extracted
+                  OCR Bounding Box
                 </div>
-                <p>
+                <p className="p-2">
                   Việc chuyển dữ liệu cá nhân của công dân Việt Nam ra nước ngoài chỉ được thực hiện khi có đầy đủ Hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài theo quy định tại Điều 27 của Nghị định này và được sự đồng ý bằng văn bản của chủ thể dữ liệu.
                 </p>
               </div>
@@ -92,13 +91,13 @@ export default function AuditView() {
           </div>
         </div>
 
-        {/* RIGHT PANE: English Extraction */}
+        {/* RIGHT PANE: Extracted English */}
         <div className="flex flex-col">
-          <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div className="px-5 py-2.5 bg-slate-50 border border-slate-200 border-b-0 rounded-t-lg flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Languages size={14} className="text-blue-500" />
-              <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Extracted English</span>
-              <span className="text-[10px] bg-blue-100 text-blue-700 font-semibold px-1.5 py-0.5 rounded">EN</span>
+              <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Extracted AI Translation</span>
+              <span className="text-[10px] bg-blue-50 text-blue-700 font-semibold px-1.5 py-0.5 rounded">EN</span>
             </div>
             <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
               <CheckCircle2 size={10} />
@@ -106,14 +105,14 @@ export default function AuditView() {
             </span>
           </div>
 
-          <div className="flex-1 p-6 overflow-auto">
+          <div className="flex-1 p-6 bg-white border border-slate-200 border-t-0 rounded-b-lg overflow-auto">
             <div className="mb-5">
               <h4 className="text-base font-bold text-slate-900 mb-1">Decree 13/2023</h4>
               <p className="text-xs text-slate-500">Vietnam — Personal Data Protection Decree</p>
             </div>
 
             <div className="mb-5">
-              <h5 className="text-sm font-bold text-slate-800 mb-2">Article 25. Cross-border Transfer of Vietnamese Citizens' Personal Data</h5>
+              <h5 className="text-sm font-bold text-slate-800 mb-2">Article 25. Transfer of Vietnamese Citizens' Personal Data Abroad</h5>
             </div>
 
             {/* Extracted clause */}
@@ -123,7 +122,7 @@ export default function AuditView() {
                 <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider">Extracted Clause</span>
               </div>
               <p className="text-sm text-slate-800 leading-relaxed">
-                Personal Data Controllers may only transfer Vietnamese citizens' personal data abroad upon satisfying the conditions of the <strong>Cross-Border Data Transfer Impact Assessment Dossier</strong> as prescribed in Article 27 of this Decree, and must obtain <strong>written consent</strong> from the data subject.
+                Personal Data Controllers and Controllers-cum-Processors may only transfer Vietnamese citizens' personal data abroad upon satisfying the conditions of the <strong>Cross-Border Data Transfer Impact Assessment Dossier</strong> as prescribed in Article 27 of this Decree, and must obtain <strong>written consent</strong> from the data subject.
               </p>
             </div>
 
@@ -153,20 +152,17 @@ export default function AuditView() {
         </div>
       </div>
 
-      {/* Pinned Citation Footer — UN Blue */}
-      <div className="bg-blue-700 text-white rounded-lg px-6 py-4 flex items-center justify-between">
+      {/* Pinned Citation Footer — UN Blue bg-blue-900 */}
+      <div className="bg-blue-900 text-white p-4 rounded font-mono text-xs flex justify-between items-center">
         <div className="flex items-center gap-3">
           <Bookmark size={16} className="text-blue-300" />
-          <div>
-            <p className="text-[10px] text-blue-200 font-medium uppercase tracking-wider">Pinned Citation</p>
-            <p className="text-sm font-mono font-semibold mt-0.5">
-              Vietnam Government Gazette · Decree 13/2023/NĐ-CP · Article 25, Paragraph 2 · vbpl.vn
-            </p>
-          </div>
+          <span>
+            CITATION REFERENCE: Vietnam Government Gazette · Decree 13/2023/NĐ-CP · Article 25, Paragraph 2 · vbpl.vn · Accessed 2026-05-24
+          </span>
         </div>
         <div className="flex items-center gap-4">
           <AuthorityBadge tier={2} />
-          <span className="text-[11px] text-blue-200 flex items-center gap-1.5">
+          <span className="text-[11px] text-blue-300 flex items-center gap-1.5">
             <Eye size={12} />
             Source: Official PDF — Verified
           </span>

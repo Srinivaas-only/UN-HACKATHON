@@ -4,22 +4,22 @@ import { Shield, FileText, Languages, BookOpen } from 'lucide-react';
 const tierConfig = {
   1: {
     label: 'Tier 1: Official HTML',
-    className: 'bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1',
+    className: 'bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs px-2.5 py-0.5 font-semibold rounded-full inline-flex items-center gap-1',
     icon: Shield,
   },
   2: {
     label: 'Tier 2: Official PDF',
-    className: 'bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1',
+    className: 'bg-blue-50 text-blue-700 border border-blue-200 text-xs px-2.5 py-0.5 font-semibold rounded-full inline-flex items-center gap-1',
     icon: FileText,
   },
   3: {
     label: 'Tier 3: Unofficial Translation',
-    className: 'bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1',
+    className: 'bg-amber-50 text-amber-700 border border-amber-200 text-xs px-2.5 py-0.5 font-semibold rounded-full inline-flex items-center gap-1',
     icon: Languages,
   },
   4: {
     label: 'Tier 4: Guideline',
-    className: 'bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1',
+    className: 'bg-purple-50 text-purple-700 border border-purple-200 text-xs px-2.5 py-0.5 font-semibold rounded-full inline-flex items-center gap-1',
     icon: BookOpen,
   },
 };
