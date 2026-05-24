@@ -2,7 +2,9 @@
 
 **UN ESCAP Enterprise Dashboard for Digital Trade Regulation Tracking**
 
-A high-fidelity, single-page React application prototype built for the UN Hackathon. RDTII Autopilot helps data analysts track digital trade regulations across ASEAN jurisdictions through an automated **Find → Extract → Cite → Compare** pipeline.
+**[🌐 Live Demo → https://un-hackathon-seven.vercel.app/](https://un-hackathon-seven.vercel.app/)**
+
+A production-grade, single-page React application built for the UN Hackathon. RDTII Autopilot helps data analysts track digital trade regulations across ASEAN jurisdictions through an automated **Find → Extract → Cite → Compare** pipeline.
 
 ---
 
@@ -14,6 +16,7 @@ A high-fidelity, single-page React application prototype built for the UN Hackat
 | **Tailwind CSS 3** | Utility-first styling — "Enterprise Swiss" design language |
 | **Lucide React** | Icon library (clean, consistent iconography) |
 | **Vite 6** | Lightning-fast dev server & build tool |
+| **Vercel** | Deployment & hosting |
 
 ---
 
@@ -21,38 +24,48 @@ A high-fidelity, single-page React application prototype built for the UN Hackat
 
 ### 🛡️ Anti-Hallucination Engine
 
-Every extraction and citation is governed by strict system constraints, permanently visible in the header:
+Every extraction and citation is governed by strict system constraints, permanently visible via an interactive dropdown in the header:
 
-- **ALLOWED**: Extract clauses verbatim · Cite article/section/paragraph · State "not found" · Show original text
-- **NOT ALLOWED**: State legal positions not in text · Generate citations without source · Paraphrase without source
+**ALLOWED:**
+- Extract clauses explicitly found in source documents
+- Cite exact article, section, and paragraph
+- State "not found" when no baseline match exists
+- Render original non-English source text alongside translation
+
+**NOT ALLOWED:**
+- State a legal position not written in an extracted clause
+- Generate a system citation without a source document link
+- Paraphrase legal constraints without showing original source
+- Infer compliance status beyond explicit text limits
 
 ### 📊 View 1: Regulatory Alerts Dashboard
 
 Automated daily ingestion feed showing legal changes across ASEAN.
 
-- Volume stats widget: Documents scanned (142) / Updates detected (1) / Unchanged (141)
-- High-priority alert cards with severity, pillar tags, and authority badges
-- Monospace citation bars tied to source documents
-- Muted alerts for stable jurisdictions (visualizing noise filtering)
+- **Volume metric cards**: Documents Scanned Today (142, "Across 40+ country portals") · Updates Detected (1, "Requires review", amber) · System State ("Operational", "All crawlers active", emerald)
+- **High-priority alert card** with critical severity indicator, Pillar P6 badge, and Tier 4 authority badge
+- **Monospace citation bar** with source document link: `PDPA s.129 (amended) · CBPDT Guidelines, April 2025, Paragraph 7 · pdp.gov.my/cbpdt-guidelines-2025`
+- **Performance badge**: "✓ Caught within 24 hours of official publication"
+- **Muted alerts** for stable jurisdictions (Thailand, Singapore, Indonesia) visualizing noise filtering
 
 ### 📝 View 2: Multilingual Extraction Audit
 
 Side-by-side translation verification with OCR simulation.
 
-- **Left pane**: Scanned PDF simulation with serif typography, drop shadow, and yellow OCR bounding-box overlay highlighting the extracted clause
-- **Right pane**: Clean English extraction with numbered key requirements
-- OCR confidence scoring (94.2%)
-- Pinned citation footer bar
+- **Left pane**: Enterprise scanned PDF simulation with serif typography, `shadow-md` drop shadow, and `bg-yellow-100/50 border border-yellow-300` OCR bounding-box overlay highlighting the extracted Vietnamese clause
+- **Right pane**: Clean English AI translation extraction with numbered key requirements
+- **OCR confidence scoring**: Tesseract OCR · 94.2%
+- **Pinned citation footer**: `bg-blue-900 text-white` UN Blue banner — "CITATION REFERENCE: Vietnam Government Gazette · Decree 13/2023/NĐ-CP · Article 25, Paragraph 2 · vbpl.vn · Accessed 2026-05-24"
 
 ### ⚖️ View 3: Cross-Country Comparison Engine
 
 Multi-country alignment matrix for clause-level comparison.
 
-- Wide data table with MY / SG / VN column headers
-- Requirement, citation, and authority tier rows
-- **Conflict detection banner**: Highlights regulatory divergence (Malaysia whitelist removal vs. Singapore)
-- **"Escalate for Human Review"** button — demonstrates human-in-the-loop AI design
-- Anti-hallucination guarantee footer
+- Wide data table with MY (Malaysia) / SG (Singapore) / VN (Vietnam) column headers — styled circular country badges
+- **Inline citations** per cell: PDPA s.129 + CBPDT 2025 ¶7 · PDPA s.26 Part VIB · Decree 13/2023 Article 25
+- **Authority tier badges** per jurisdiction (Tier 1, Tier 2, Tier 4)
+- **Conflict detection banner** (responsive `flex flex-col md:flex-row`): Highlights regulatory divergence — Malaysia whitelist removal vs. Singapore active whitelist — compliance gap on MY→SG corridor
+- **"Escalate for Human Review"** button — interactive state transition demonstrating human-in-the-loop AI design
 
 ### 🏷️ Authority Ranking System
 
@@ -113,25 +126,25 @@ rdtii-autopilot/
     ├── index.css             # Tailwind directives
     ├── App.jsx               # Root layout + view state manager
     └── components/
-        ├── Sidebar.jsx       # Left navigation (3 tabs + UN branding)
-        ├── Header.jsx        # Top bar + Anti-Hallucination dropdown
-        ├── AuthorityBadge.jsx # Reusable tier badge component
-        ├── DashboardView.jsx  # Alert feed + volume stats
-        ├── AuditView.jsx      # Dual-pane OCR extraction viewer
-        └── CompareView.jsx    # Multi-country comparison matrix
+        ├── Sidebar.jsx       # Left navigation (3 tabs + user profile block)
+        ├── Header.jsx        # Top bar + Anti-Hallucination dropdown (4 items per list)
+        ├── AuthorityBadge.jsx # Reusable tier badge component (with icons)
+        ├── DashboardView.jsx  # Alert feed + volume metrics + citation URL
+        ├── AuditView.jsx      # Dual-pane OCR viewer + bg-blue-900 citation footer
+        └── CompareView.jsx    # Comparison matrix + conflict banner + escalate CTA
 ```
 
 ---
 
 ## Design Language
 
-**"UN Enterprise"** — built for scannability and trust:
+**"UN Enterprise Swiss"** — built for scannability and trust:
 
-- **Sidebar**: `bg-slate-900` with `text-slate-300` — active states in `bg-slate-800 text-white`
+- **Sidebar**: `bg-slate-900` with `text-slate-300` — active states in `bg-slate-800 text-white` — user profile block at bottom
 - **Background**: `bg-slate-50` — maximum whitespace
-- **Accents**: UN Blue (`text-blue-700`, `bg-blue-50`), Alert Red (`border-red-500`, `bg-red-50`)
-- **Typography**: `font-sans` for UI, `font-mono text-sm` for legal citations
-- **Interactions**: Hover states on all interactive elements, crisp transitions
+- **Accents**: UN Blue (`bg-blue-900`, `text-blue-700`), Emerald for verification, Amber/Red for critical conflicts
+- **Typography**: System `font-sans` for UI, strict `font-mono` for legal citations and metadata, `font-serif` for simulated PDF documents
+- **Interactions**: Hover states on all interactive elements, crisp `duration-150` transitions, click-outside dismissal on dropdowns
 
 ---
 
@@ -139,9 +152,15 @@ rdtii-autopilot/
 
 The prototype uses realistic mock data based on actual ASEAN digital trade regulations:
 
-- **Malaysia**: PDPA s.129 — Transfer Impact Assessment (whitelist removed April 2025)
-- **Singapore**: PDPA s.26 — Standard contractual clauses + whitelist active
-- **Vietnam**: Decree 13/2023/NĐ-CP, Article 25 — Consent + impact assessment
+- **Malaysia**: PDPA s.129 — Transfer Impact Assessment required (whitelist completely removed April 2025). Source: CBPDT Guidelines 2025, ¶7
+- **Singapore**: PDPA s.26, Part VIB — Standard contractual clauses + whitelist mechanism remains fully active
+- **Vietnam**: Decree 13/2023/NĐ-CP, Article 25 — Explicit user consent + comprehensive Transfer Impact Assessment dossier required
+
+---
+
+## Deployment
+
+Live on Vercel: **[https://un-hackathon-seven.vercel.app/](https://un-hackathon-seven.vercel.app/)**
 
 ---
 
