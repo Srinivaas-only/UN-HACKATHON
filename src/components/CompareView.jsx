@@ -5,7 +5,6 @@ import {
   ShieldAlert,
   CheckCircle2,
   ArrowRight,
-  RotateCcw,
   Clock,
   FileText,
 } from 'lucide-react';
@@ -43,28 +42,28 @@ export default function CompareView() {
 
       {/* Comparison Table */}
       <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
-        <table className="w-full">
+        <table className="w-full border-collapse">
           {/* Table Header */}
           <thead>
-            <tr className="bg-slate-50 divide-x divide-slate-200">
-              <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] w-40">
+            <tr>
+              <th className="px-6 py-4 text-left text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em] w-44 bg-slate-50 border-b border-r border-slate-200">
                 Aspect
               </th>
-              <th className="px-6 py-4 text-center">
+              <th className="px-6 py-4 text-center bg-slate-50 border-b border-r border-slate-200">
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-xl">🇲🇾</span>
                   <span className="text-sm font-bold text-slate-900">MY</span>
                   <span className="text-[10px] text-slate-400">Malaysia</span>
                 </div>
               </th>
-              <th className="px-6 py-4 text-center">
+              <th className="px-6 py-4 text-center bg-slate-50 border-b border-r border-slate-200">
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-xl">🇸🇬</span>
                   <span className="text-sm font-bold text-slate-900">SG</span>
                   <span className="text-[10px] text-slate-400">Singapore</span>
                 </div>
               </th>
-              <th className="px-6 py-4 text-center">
+              <th className="px-6 py-4 text-center bg-slate-50 border-b border-slate-200">
                 <div className="flex flex-col items-center gap-1">
                   <span className="text-xl">🇻🇳</span>
                   <span className="text-sm font-bold text-slate-900">VN</span>
@@ -73,51 +72,51 @@ export default function CompareView() {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody>
             {/* Transfer Conditions Row */}
-            <tr className="divide-x divide-slate-100">
-              <td className="px-6 py-5 bg-slate-50">
+            <tr>
+              <td className="px-6 py-5 bg-slate-50 text-left border-b border-r border-slate-200">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">
                   Transfer<br />Conditions
                 </span>
               </td>
-              <td className="px-6 py-5">
+              <td className="px-6 py-5 text-left border-b border-r border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
                   Transfer Impact Assessment required
                   <span className="block mt-1 text-xs text-amber-600 font-medium">(whitelist removed Apr 2025)</span>
                 </p>
               </td>
-              <td className="px-6 py-5">
+              <td className="px-6 py-5 text-left border-b border-r border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
                   Standard contractual clauses + whitelist still active
                 </p>
               </td>
-              <td className="px-6 py-5">
+              <td className="px-6 py-5 text-left border-b border-slate-200">
                 <p className="text-sm text-slate-800 leading-snug">
                   Consent + Transfer Impact Assessment dossier required
                 </p>
               </td>
             </tr>
             {/* Citation Row */}
-            <tr className="divide-x divide-slate-100">
-              <td className="px-6 py-4 bg-slate-50">
+            <tr>
+              <td className="px-6 py-4 bg-slate-50 text-left border-b border-r border-slate-200">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">
                   Citation
                 </span>
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left border-b border-r border-slate-200">
                 <div className="flex items-start gap-1.5">
                   <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
                   <span className="text-xs font-mono text-slate-600">PDPA s.129 (amended)</span>
                 </div>
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left border-b border-r border-slate-200">
                 <div className="flex items-start gap-1.5">
                   <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
                   <span className="text-xs font-mono text-slate-600">PDPA s.26</span>
                 </div>
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left border-b border-slate-200">
                 <div className="flex items-start gap-1.5">
                   <FileText size={12} className="text-slate-400 mt-0.5 flex-shrink-0" />
                   <span className="text-xs font-mono text-slate-600">Decree 13/2023, Art 25 ¶2</span>
@@ -125,19 +124,19 @@ export default function CompareView() {
               </td>
             </tr>
             {/* Authority Row */}
-            <tr className="divide-x divide-slate-100">
-              <td className="px-6 py-4 bg-slate-50">
+            <tr>
+              <td className="px-6 py-4 bg-slate-50 text-left border-r border-slate-200">
                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">
                   Authority
                 </span>
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left border-r border-slate-200">
                 <AuthorityBadge tier={4} />
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left border-r border-slate-200">
                 <AuthorityBadge tier={1} />
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 text-left">
                 <AuthorityBadge tier={2} />
               </td>
             </tr>
