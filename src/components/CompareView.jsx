@@ -50,24 +50,21 @@ export default function CompareView() {
                 Aspect
               </th>
               <th className="px-6 py-4 text-center bg-slate-50 border-b border-r border-slate-200">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-xl">🇲🇾</span>
-                  <span className="text-sm font-bold text-slate-900">MY</span>
-                  <span className="text-[10px] text-slate-400">Malaysia</span>
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-700 text-xs font-bold">MY</span>
+                  <span className="text-[11px] font-medium text-slate-500">Malaysia</span>
                 </div>
               </th>
               <th className="px-6 py-4 text-center bg-slate-50 border-b border-r border-slate-200">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-xl">🇸🇬</span>
-                  <span className="text-sm font-bold text-slate-900">SG</span>
-                  <span className="text-[10px] text-slate-400">Singapore</span>
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">SG</span>
+                  <span className="text-[11px] font-medium text-slate-500">Singapore</span>
                 </div>
               </th>
               <th className="px-6 py-4 text-center bg-slate-50 border-b border-slate-200">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-xl">🇻🇳</span>
-                  <span className="text-sm font-bold text-slate-900">VN</span>
-                  <span className="text-[10px] text-slate-400">Vietnam</span>
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">VN</span>
+                  <span className="text-[11px] font-medium text-slate-500">Vietnam</span>
                 </div>
               </th>
             </tr>

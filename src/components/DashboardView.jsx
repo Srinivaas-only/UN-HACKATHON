@@ -105,15 +105,17 @@ export default function DashboardView() {
         <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 mb-2">No Action Required</p>
 
         {[
-          { country: 'Thailand', flag: '🇹🇭', text: 'PDPA amendments — no changes detected this cycle.' },
-          { country: 'Singapore', flag: '🇸🇬', text: 'PDPA — no new amendments since Jan 2025.' },
-          { country: 'Indonesia', flag: '🇮🇩', text: 'GR 71/2019 — stable, no updates detected.' },
+          { country: 'Thailand', code: 'TH', color: 'bg-red-50 text-red-600', text: 'PDPA amendments — no changes detected this cycle.' },
+          { country: 'Singapore', code: 'SG', color: 'bg-blue-50 text-blue-600', text: 'PDPA — no new amendments since Jan 2025.' },
+          { country: 'Indonesia', code: 'ID', color: 'bg-amber-50 text-amber-600', text: 'GR 71/2019 — stable, no updates detected.' },
         ].map((alert) => (
           <div
             key={alert.country}
-            className="bg-white border border-slate-150 rounded-lg px-5 py-3 flex items-center gap-4 opacity-50 hover:opacity-80 transition-opacity"
+            className="bg-white border border-slate-200 rounded-lg px-5 py-3 flex items-center gap-4 opacity-50 hover:opacity-80 transition-opacity"
           >
-            <span className="text-lg">{alert.flag}</span>
+            <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-[10px] font-bold ${alert.color}`}>
+              {alert.code}
+            </span>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-slate-600">
                 <span className="font-medium">{alert.country}:</span> {alert.text}
